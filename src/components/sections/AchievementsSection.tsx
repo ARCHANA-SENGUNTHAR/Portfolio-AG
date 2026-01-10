@@ -28,7 +28,7 @@ const achievements = [
   {
     icon: Medal,
     title: "CodeChef Silver Badge",
-    description: "Earned the Problem Solver - Silver Badge on CodeChef for solving 250+ coding problems.",
+    description: "Earned the Problem Solver - Silver Badge on CodeChef for solving 500+ coding problems.",
     year: "2024",
   },
 ];
