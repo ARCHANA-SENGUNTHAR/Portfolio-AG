@@ -362,7 +362,7 @@ const SkillsSection = () => {
               </div>
               <h4 className="font-playfair text-xl font-semibold text-rose">Core Competencies</h4>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {skillCategories[3].skills.map((skill, index) => (
                 <CoreCompetencyCard key={skill.name} skill={skill} delay={index * 80} />
               ))}
@@ -371,7 +371,7 @@ const SkillsSection = () => {
 
           {/* Additional info */}
           <p className="text-center text-muted-foreground mt-12 text-sm italic">
-            Always learning, always growing... 🌱
+            Always learning, always growing... 
           </p>
         </div>
       </div>

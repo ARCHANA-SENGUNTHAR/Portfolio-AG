@@ -77,7 +77,7 @@ const ContactSection = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="contact" className="py-20 relative">
+    <section ref={sectionRef} id="contact" className="py-24 min-h-[calc(100vh-5rem)]">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
@@ -93,12 +93,12 @@ const ContactSection = () => {
 
           {/* Contact Content */}
           <div 
-            className={`glass-card p-8 md:p-12 rounded-3xl transition-all duration-900 ease-out ${isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-16 scale-95"}`}
+            className={`glass-card p-6 sm:p-8 md:p-12 rounded-3xl transition-all duration-900 ease-out ${isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-16 scale-95"}`}
             style={{ transitionDelay: "0.15s" }}
           >
             <div className="grid md:grid-cols-2 gap-12">
               {/* Left - Contact Info */}
-              <div className="space-y-8">
+              <div className="space-y-8 text-center md:text-left">
                 <div>
                   <h4 className="font-playfair text-2xl font-semibold mb-4">
                     Let's work together
@@ -110,7 +110,7 @@ const ContactSection = () => {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-start gap-4 break-all">
                     <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
                       <Mail className="w-5 h-5 text-lavender" />
                     </div>
@@ -118,7 +118,7 @@ const ContactSection = () => {
                       <p className="text-sm text-muted-foreground">Email</p>
                       <a
                         href="mailto:archana.gurusamy.tech@gmail.com"
-                        className="text-foreground hover:text-rose transition-colors"
+                        className="text-foreground hover:text-rose transition-colors break-all text-sm sm:text-base"
                       >
                         archana.gurusamy.tech@gmail.com
                       </a>

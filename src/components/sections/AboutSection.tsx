@@ -117,7 +117,7 @@ const AboutSection = () => {
                     <Sparkles className="w-5 h-5 text-white" />
                   </div>
                   <h4 className="font-playfair text-2xl font-semibold">
-                    Beyond The Code <span className="text-lavender">✨</span>
+                    Beyond The Code <span className="text-lavender"></span>
                   </h4>
                 </div>
                 <p className="text-muted-foreground mb-4 text-sm">

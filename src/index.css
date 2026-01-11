@@ -419,3 +419,8 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--lavender) / 0.7);
 }
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}

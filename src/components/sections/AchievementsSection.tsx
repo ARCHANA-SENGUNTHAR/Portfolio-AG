@@ -2,6 +2,12 @@ import { Trophy, Medal, Star, Award } from "lucide-react";
 
 const achievements = [
   {
+    icon: Medal,
+    title: "CodeChef Gold Badge",
+    description: "Earned the Problem Solver - Silver Badge on CodeChef for solving 500+ coding problems.",
+    year: "2026",
+  },
+  {
     icon: Trophy,
     title: "Top 25 - BrainDead Revelation 25",
     description: "Selected among the Top 25 teams in BrainDead - Revelation 25, a national-level ML/AI hackathon organized by IIEST Shibpur, competing against teams from leading institutes.",
@@ -28,7 +34,7 @@ const achievements = [
   {
     icon: Medal,
     title: "CodeChef Silver Badge",
-    description: "Earned the Problem Solver - Silver Badge on CodeChef for solving 500+ coding problems.",
+    description: "Earned the Problem Solver - Silver Badge on CodeChef for solving 250+ coding problems.",
     year: "2024",
   },
 ];

@@ -9,95 +9,72 @@ const HomeSection = () => {
     <section
       id="home"
       className="
-        min-h-[110vh]
-        flex items-center
-        pt-32 pb-40
         relative
-        overflow-visible
+        flex items-center
+        pt-28 md:pt-32
+        pb-24
+        min-h-screen
+        overflow-hidden
       "
     >
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
+        <div className="grid gap-16 lg:grid-cols-2 items-center">
 
-          {/* LEFT CONTENT – ALIGNED WITH ABOUT SECTION */}
-          <div className="space-y-8 max-w-xl text-center lg:text-left">
-            <div className="space-y-3 animate-fade-in-up">
-              <p className="text-3xl md:text-4xl font-semibold text-lavender">
-                <span className="text-rose">✨</span> Hi, I’m
+          {/* LEFT CONTENT */}
+          <div className="space-y-8 max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
+            <div className="space-y-3">
+              <p className="text-2xl md:text-3xl font-semibold text-lavender">
+                <span className="text-rose"></span> Hi, I’m
               </p>
 
               <h1 className="
-                font-playfair font-bold gradient-text text-shadow-soft
-                text-5xl md:text-6xl lg:text-6xl whitespace-nowrap
+                font-playfair font-bold gradient-text
+                text-4xl sm:text-5xl md:text-6xl
               ">
                 Archana Gurusamy
               </h1>
             </div>
 
-            <div className="animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+            <div className="flex justify-center lg:justify-start">
               <TypingAnimation />
             </div>
-
-            <div
-              className="space-y-2 text-muted-foreground animate-fade-in-up"
-              style={{ animationDelay: "0.4s" }}
-            >
-              <p className="text-lg">
+            
+            <div className="space-y-2 text-muted-foreground">
+              <p className="text-base md:text-lg">
                 <span className="text-rose font-medium">I love to code</span> ·{" "}
                 <span className="text-lavender font-medium">I love to solve</span> ·{" "}
                 <span className="text-dusty-pink font-medium">I like to write</span>
               </p>
 
-              <p className="text-base">
+              <p className="text-sm md:text-base">
                 Passionate about crafting beautiful digital experiences and solving
                 complex problems through elegant code.
               </p>
             </div>
 
-            <div
-              className="flex justify-center lg:justify-start animate-fade-in-up"
-              style={{ animationDelay: "0.6s" }}
-            >
+            <div className="flex justify-center lg:justify-start">
               <SocialIcons />
             </div>
 
-            <div
-              className="flex flex-wrap gap-4 justify-center lg:justify-start animate-fade-in-up"
-              style={{ animationDelay: "0.8s" }}
-            >
+            <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
               <Button
                 asChild
                 size="lg"
-                className="
-                  bg-gradient-to-r from-rose to-lavender
-                  hover:opacity-90 hover:scale-105
-                  transition-all duration-300 shadow-soft
-                "
+                className="bg-gradient-to-r from-rose to-lavender"
               >
                 <a
                   href="https://www.linkedin.com/in/archanagurusamy/"
                   target="_blank"
-                  rel="noopener noreferrer"
                 >
                   Let’s Connect
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </a>
               </Button>
 
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="
-                  border-lavender/50 hover:bg-lavender/10
-                  hover:border-lavender hover:scale-105
-                  transition-all duration-300
-                "
-              >
+              <Button asChild variant="outline" size="lg">
                 <a
-                  href="https://drive.google.com/file/d/1VBKFVBoWseMDDUdRgoJ_CVmJdpqoiA-b/view"
+                  href="https://drive.google.com/file/d/16L0rC3n5gYKZ87yFqpBX6qCxv2b5zS3L/view?usp=sharing"
                   target="_blank"
-                  rel="noopener noreferrer"
                 >
                   <FileText className="w-4 h-4 mr-2" />
                   View Resume
@@ -106,59 +83,45 @@ const HomeSection = () => {
             </div>
           </div>
 
-          {/* RIGHT CONTENT – AVATAR (FULLY VISIBLE) */}
+          {/* RIGHT CONTENT – AVATAR */}
           <div className="flex justify-center lg:justify-end">
-            <div className="relative h-[460px] flex items-center">
-              <svg
-                viewBox="0 0 360 360"
-                className="w-80 h-80 lg:w-[22rem] lg:h-[22rem] animate-bounce-gentle"
-              >
-                <defs>
-                  <pattern
-                    id="avatarPattern"
-                    patternUnits="userSpaceOnUse"
-                    width="300"
-                    height="300"
-                    x="30"
-                    y="30"
-                  >
-                    <image href={avatarImage} width="300" height="300" />
-                  </pattern>
-
-                  <linearGradient id="avatarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="rgba(255,107,129,0.2)" />
-                    <stop offset="100%" stopColor="rgba(162,89,255,0.2)" />
-                  </linearGradient>
-                </defs>
-
-                <circle cx="180" cy="180" r="165" fill="url(#avatarGradient)" />
-                <circle
-                  cx="180"
-                  cy="180"
-                  r="155"
-                  fill="url(#avatarPattern)"
-                  stroke="rgba(162,89,255,0.35)"
-                  strokeWidth="2"
-                />
-
-                <path
-                  id="topTextCurve"
-                  d="M 180,25 A 155,155 0 1,1 179.9,25"
-                  fill="none"
-                />
-
-                <text
-                  fontSize="14"
-                  fill="rgb(162, 89, 255)"
-                  fontWeight="600"
-                  textAnchor="middle"
+            <svg
+              viewBox="0 0 360 360"
+              className="
+                w-64 h-64
+                sm:w-72 sm:h-72
+                md:w-80 md:h-80
+                lg:w-[24rem] lg:h-[24rem]
+              "
+            >
+              <defs>
+                <pattern
+                  id="avatarPattern"
+                  patternUnits="userSpaceOnUse"
+                  width="300"
+                  height="300"
+                  x="30"
+                  y="30"
                 >
-                  <textPath href="#topTextCurve" startOffset="25%">
-                    LOOKING FORWARD TO CONNECT
-                  </textPath>
-                </text>
-              </svg>
-            </div>
+                  <image href={avatarImage} width="300" height="300" />
+                </pattern>
+
+                <linearGradient id="avatarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="rgba(255,107,129,0.2)" />
+                  <stop offset="100%" stopColor="rgba(162,89,255,0.2)" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="180" cy="180" r="165" fill="url(#avatarGradient)" />
+              <circle
+                cx="180"
+                cy="180"
+                r="155"
+                fill="url(#avatarPattern)"
+                stroke="rgba(162,89,255,0.35)"
+                strokeWidth="2"
+              />
+            </svg>
           </div>
 
         </div>
