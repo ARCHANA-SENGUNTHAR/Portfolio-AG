@@ -98,7 +98,7 @@ const ContactSection = () => {
           >
             <div className="grid md:grid-cols-2 gap-12">
               {/* Left - Contact Info */}
-              <div className="space-y-8 text-center md:text-left">
+              <div className="space-y-8 text-center md:text-left flex flex-col items-center md:items-start">
                 <div>
                   <h4 className="font-playfair text-2xl font-semibold mb-4">
                     Let's work together
@@ -111,7 +111,7 @@ const ContactSection = () => {
 
                 <div className="space-y-4">
 
-                  <div className="flex items-start gap-4 text-left">
+                  <div className="flex flex-col items-center md:flex-row md:items-start gap-4 text-center md:text-left">
                     <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center shrink-0">
                        <MapPin className="w-5 h-5 text-lavender" />
                     </div>
@@ -125,9 +125,11 @@ const ContactSection = () => {
 
                 </div>
 
-                <div>
+                <div className="text-center md:text-left">
                   <p className="text-sm text-muted-foreground mb-4">Find me on</p>
-                  <SocialIcons />
+                <div className="flex justify-center md:justify-start gap-4">
+                <SocialIcons />
+                </div>
                 </div>
               </div>
 
