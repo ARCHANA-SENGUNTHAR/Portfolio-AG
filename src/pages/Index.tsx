@@ -19,10 +19,10 @@ const Index = () => {
       {isLoading ? (
         <Loader onComplete={() => setIsLoading(false)} />
       ) : (
-        <div className="relative min-h-screen">
+        <div className="relative min-h-screen overflow-x-hidden">
           <RippleBackground />
           <Navbar />
-          <main>
+          <main className="overflow-x-hidden">
             <HomeSection />
             <AboutSection />
             <SkillsSection />

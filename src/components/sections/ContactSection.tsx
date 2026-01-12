@@ -110,30 +110,19 @@ const ContactSection = () => {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="flex items-start gap-4 break-all">
-                    <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
-                      <Mail className="w-5 h-5 text-lavender" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Email</p>
-                      <a
-                        href="mailto:archana.gurusamy.tech@gmail.com"
-                        className="text-foreground hover:text-rose transition-colors break-all text-sm sm:text-base"
-                      >
-                        archana.gurusamy.tech@gmail.com
-                      </a>
-                    </div>
-                  </div>
 
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
-                      <MapPin className="w-5 h-5 text-lavender" />
+                  <div className="flex items-start gap-4 text-left">
+                    <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center shrink-0">
+                       <MapPin className="w-5 h-5 text-lavender" />
                     </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Location</p>
-                      <p className="text-foreground">India</p>
+                   <div className="leading-tight">
+                     <p className="text-sm text-muted-foreground">Location</p>
+                      <p className="text-foreground text-sm sm:text-base">
+                        Coimbatore, India
+                      </p>
                     </div>
-                  </div>
+                    </div>
+
                 </div>
 
                 <div>

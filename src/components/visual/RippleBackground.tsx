@@ -81,8 +81,8 @@ const RippleBackground = () => {
     if (!canvas) return;
 
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      canvas.width = document.documentElement.clientWidth;
+      canvas.height = document.documentElement.clientHeight;
     };
 
     resizeCanvas();
@@ -119,7 +119,7 @@ const RippleBackground = () => {
     <canvas
       ref={canvasRef}
       id="ripple-canvas"
-      className="fixed inset-0 pointer-events-none"
+      className="fixed inset-0 pointer-events-none overflow-hidden"
       style={{ zIndex: -1 }}
       aria-hidden="true"
     />

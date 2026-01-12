@@ -424,3 +424,9 @@ html, body {
   width: 100%;
   overflow-x: hidden;
 }
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}

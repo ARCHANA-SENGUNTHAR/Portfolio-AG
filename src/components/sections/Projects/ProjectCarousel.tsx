@@ -54,7 +54,7 @@ const ProjectCarousel = ({ projects }: ProjectCarouselProps) => {
       className="relative w-full max-w-4xl mx-auto"
     >
       {/* Main Carousel Container */}
-      <div className="relative overflow-hidden rounded-3xl glass-card">
+      <div className="relative rounded-3xl glass-card">
         {/* Project Slide */}
         <div
           key={currentIndex}

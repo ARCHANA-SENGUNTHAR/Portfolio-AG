@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { User, GraduationCap, School, BookOpen, Pen, Palette, Music, Puzzle, Lightbulb, Sparkles } from "lucide-react";
+import {
+  User,
+  GraduationCap,
+  School,
+  BookOpen,
+  Pen,
+  Palette,
+  Music,
+  Puzzle,
+  Lightbulb,
+  Sparkles,
+} from "lucide-react";
 
 const education = [
   {
@@ -42,147 +53,151 @@ const AboutSection = () => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
+      ([entry]) => entry.isIntersecting && setIsVisible(true),
       { threshold: 0.15 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    sectionRef.current && observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="py-20 relative">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className={`text-center mb-16 transition-all duration-800 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"}`}>
-            <h2 className="text-sm uppercase tracking-widest text-lavender mb-4">
-              Get to Know Me
-            </h2>
-            <h3 className="font-playfair text-4xl md:text-5xl font-bold mb-6">
-              About <span className="gradient-text">Me</span>
-            </h3>
-            <div className="w-24 h-1 bg-gradient-to-r from-rose to-lavender mx-auto rounded-full" />
-          </div>
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative py-20 overflow-x-hidden"
+    >
+      <div className="container mx-auto px-4 max-w-6xl">
+        {/* Section Header */}
+        <div
+          className={`text-center mb-16 transition-all duration-800 ease-out ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
+          }`}
+        >
+          <h2 className="text-sm uppercase tracking-widest text-lavender mb-4">
+            Get to Know Me
+          </h2>
+          <h3 className="font-playfair text-4xl md:text-5xl font-bold mb-6">
+            About <span className="gradient-text">Me</span>
+          </h3>
+          <div className="w-24 h-1 bg-gradient-to-r from-rose to-lavender mx-auto rounded-full" />
+        </div>
 
-          {/* Two Column Layout - Static, no sticky */}
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* LEFT HALF - About Me + Beyond the Code */}
-            <div className="space-y-8">
-              {/* About Me Description */}
-              <div 
-                className={`glass-card p-8 rounded-3xl transition-all duration-900 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"}`}
-                style={{ transitionDelay: "0.1s" }}
-              >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-rose to-lavender flex items-center justify-center">
-                    <User className="w-5 h-5 text-white" />
-                  </div>
-                  <h4 className="font-playfair text-2xl font-semibold">Who Am I?</h4>
+        {/* Content Grid */}
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12">
+          {/* LEFT COLUMN */}
+          <div className="space-y-8">
+            {/* Who Am I */}
+            <div
+              className={`glass-card p-6 sm:p-8 rounded-3xl transition-all duration-900 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"
+              }`}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-r from-rose to-lavender flex items-center justify-center">
+                  <User className="w-5 h-5 text-white" />
                 </div>
-                <div className="space-y-4">
-                  <p className="text-muted-foreground leading-relaxed">
-                    Hello! I'm <span className="text-foreground font-medium">Archana Gurusamy</span>, 
-                    a passionate developer who loves creating beautiful and functional web experiences.
-                  </p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    I specialize in full-stack development with a keen eye for design. 
-                    When I'm not coding, you can find me exploring new technologies, 
-                    writing technical blogs, or designing in Figma.
-                  </p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    I believe in writing clean, maintainable code and building products 
-                    that make a real difference in people's lives.
-                  </p>
-                  <p className="text-lavender leading-relaxed italic font-medium">
-                    "Code is poetry, and I'm here to write verses that make a difference."
-                  </p>
-                </div>
+                <h4 className="font-playfair text-2xl font-semibold">Who Am I?</h4>
               </div>
 
-              {/* Beyond The Code Section */}
-              <div 
-                className={`glass-card p-8 rounded-3xl transition-all duration-900 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"}`}
-                style={{ transitionDelay: "0.2s" }}
-              >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-lavender to-olive flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-white" />
-                  </div>
-                  <h4 className="font-playfair text-2xl font-semibold">
-                    Beyond The Code <span className="text-lavender"></span>
-                  </h4>
-                </div>
-                <p className="text-muted-foreground mb-4 text-sm">
-                  When I'm not building things, you'll find me...
+              <div className="space-y-4 text-muted-foreground leading-relaxed">
+                <p>
+                  Hello! I'm{" "}
+                  <span className="text-foreground font-medium">
+                    Archana Gurusamy
+                  </span>
+                  , a passionate developer who loves creating beautiful and
+                  functional web experiences.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {hobbies.map((hobby) => (
-                    <div
-                      key={hobby.label}
-                      className="group bg-secondary/50 p-3 rounded-xl flex items-center gap-3 hover:bg-secondary transition-all duration-300 border border-transparent hover:border-lavender/30"
-                    >
-                      <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-rose/20 to-lavender/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
-                        <hobby.icon className="w-4 h-4 text-lavender" />
-                      </div>
-                      <p className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
-                        {hobby.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                <p>
+                  I specialize in full-stack development with a keen eye for
+                  design. When I'm not coding, I explore new technologies,
+                  write blogs, or design in Figma.
+                </p>
+                <p>
+                  I believe in writing clean, maintainable code and building
+                  products that make a real difference.
+                </p>
+                <p className="text-lavender italic font-medium">
+                  "Code is poetry, and I'm here to write verses that matter."
+                </p>
               </div>
             </div>
 
-            {/* RIGHT HALF - Education */}
-            <div 
-              className={`glass-card p-8 rounded-3xl h-fit transition-all duration-900 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"}`}
-              style={{ transitionDelay: "0.3s" }}
+            {/* Beyond the Code */}
+            <div
+              className={`glass-card p-6 sm:p-8 rounded-3xl transition-all duration-900 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"
+              }`}
             >
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-r from-lavender to-olive flex items-center justify-center">
-                  <GraduationCap className="w-5 h-5 text-white" />
+                  <Sparkles className="w-5 h-5 text-white" />
                 </div>
-                <h4 className="font-playfair text-2xl font-semibold">Education</h4>
+                <h4 className="font-playfair text-2xl font-semibold">
+                  Beyond The Code
+                </h4>
               </div>
-              <div className="space-y-4">
-                {education.map((edu, index) => (
+
+              <div className="grid sm:grid-cols-2 gap-3">
+                {hobbies.map((hobby) => (
                   <div
-                    key={edu.type}
-                    className={`bg-secondary/50 p-5 rounded-2xl border border-border/50 hover:border-lavender/50 transition-all duration-500 hover:shadow-soft ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
-                    style={{ transitionDelay: `${0.4 + index * 0.1}s` }}
+                    key={hobby.label}
+                    className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition border border-transparent hover:border-lavender/30"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-rose/20 to-lavender/20 flex items-center justify-center flex-shrink-0">
-                        <edu.icon className="w-7 h-7 text-lavender" />
-                      </div>
-                      <div className="flex-1">
-                        <span className="text-xs uppercase tracking-wider text-lavender font-semibold">
-                          {edu.type}
-                        </span>
-                        <h5 className="font-medium text-foreground mt-1 text-lg">{edu.name}</h5>
-                        <p className="text-sm text-muted-foreground mt-0.5">{edu.degree}</p>
-                        <div className="flex items-center gap-3 mt-1">
-                          <p className="text-xs text-muted-foreground/70 flex items-center gap-1">
-                            <span className="w-1 h-1 rounded-full bg-lavender/50"></span>
-                            {edu.year}
-                          </p>
-                          <p className="text-xs text-lavender font-medium">
-                            {edu.score}
-                          </p>
-                        </div>
-                      </div>
+                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-rose/20 to-lavender/20 flex items-center justify-center">
+                      <hobby.icon className="w-4 h-4 text-lavender" />
                     </div>
+                    <p className="text-sm text-muted-foreground">
+                      {hobby.label}
+                    </p>
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN – Education */}
+          <div
+            className={`glass-card p-6 sm:p-8 rounded-3xl h-fit transition-all duration-900 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"
+            }`}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-r from-lavender to-olive flex items-center justify-center">
+                <GraduationCap className="w-5 h-5 text-white" />
+              </div>
+              <h4 className="font-playfair text-2xl font-semibold">Education</h4>
+            </div>
+
+            <div className="space-y-4">
+              {education.map((edu, index) => (
+                <div
+                  key={edu.type}
+                  className="bg-secondary/50 p-5 rounded-2xl border border-border/50 hover:border-lavender/50 transition"
+                >
+                  <div className="flex gap-4">
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-rose/20 to-lavender/20 flex items-center justify-center flex-shrink-0">
+                      <edu.icon className="w-7 h-7 text-lavender" />
+                    </div>
+                    <div>
+                      <span className="text-xs uppercase tracking-wider text-lavender font-semibold">
+                        {edu.type}
+                      </span>
+                      <h5 className="text-lg font-medium">{edu.name}</h5>
+                      <p className="text-sm text-muted-foreground">
+                        {edu.degree}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {edu.year} ·{" "}
+                        <span className="text-lavender font-medium">
+                          {edu.score}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
